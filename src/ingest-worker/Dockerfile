@@ -20,7 +20,7 @@ RUN dotnet publish src/ingest-worker/SmartFactory.Ingest.Worker/SmartFactory.Ing
 # BuildingBlocks, which declares a FrameworkReference to Microsoft.AspNetCore.App (auth, tenancy, telemetry).
 # On the plain runtime image the host exits at start with "framework Microsoft.AspNetCore.App not found";
 # the CI smoke test caught exactly that. Splitting BuildingBlocks would allow the smaller image later.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 ENV DOTNET_gcServer=0 SMARTFACTORY_DATA=synthetic
 USER $APP_UID
