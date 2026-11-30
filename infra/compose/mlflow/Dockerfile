@@ -1,7 +1,7 @@
 # MLflow tracking server with a PostgreSQL driver.
 # Why: the upstream image ships without psycopg2, so --backend-store-uri
 # postgresql+psycopg2://... fails. This adds the one dependency and nothing else.
-FROM ghcr.io/mlflow/mlflow:v3.17.2
+FROM ghcr.io/mlflow/mlflow:v3.18.0
 
 RUN pip install --no-cache-dir psycopg2-binary==2.9.10
 
