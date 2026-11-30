@@ -22,7 +22,7 @@ COPY src/platform-api/ src/platform-api/
 RUN dotnet publish src/platform-api/SmartFactory.Platform.Api/SmartFactory.Platform.Api.csproj \
     -c Release -o /app --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 ENV ASPNETCORE_HTTP_PORTS=8080 \
     DOTNET_gcServer=0 \
