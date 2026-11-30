@@ -138,7 +138,7 @@ services:
   # claim mapper) is imported from a file that contains no users and no
   # secrets; dev users are seeded by the keycloak-seed job below.
   keycloak:
-    image: quay.io/keycloak/keycloak:26.8.1
+    image: quay.io/keycloak/keycloak:26.8.2-3
     container_name: sf-keycloak
     command: ["start-dev", "--import-realm"]
     environment:
@@ -179,7 +179,7 @@ services:
   # One-shot job: creates the five persona users for tenant tnt-alsafa.
   # Passwords come from .env, never from the repository. Safe to re-run.
   keycloak-seed:
-    image: quay.io/keycloak/keycloak:26.8.1
+    image: quay.io/keycloak/keycloak:26.8.2-3
     container_name: sf-keycloak-seed
     entrypoint: ["/bin/bash", "/seed/seed-dev-users.sh"]
     environment:
